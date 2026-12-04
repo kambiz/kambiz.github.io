@@ -176,7 +176,7 @@ so it is a **committed build artifact**, made from a separate print layout.
   numbers or anything patient-level. The spreadsheet and the Procedure Report
   PDF it came from are not in the repo. The report (Nov 2023 – Nov 2025,
   procedure-level ICD-10-PCS counts, a different window and unit) is not merged
-  in, because the two overlap. Per-year figures are counts ÷ 1.59 years. Refresh
+  in, because the two overlap. Per-year figures are counts ÷ 1.59 years. Open cases are grouped so none is counted twice: abscess drainage is one "surgical debridement" line, all colectomies one line. Refresh
   both files and the PDF from a new log; ask the user for it.
 - **Contact details are deliberately absent** (email, phone, address): none is
   on the site, and the PDF is public. Add them only if the user asks.
