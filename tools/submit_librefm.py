@@ -70,11 +70,19 @@ def http_json(url, data=None, headers=None, timeout=60):
 
 
 def librefm_latest_uts(api_key):
-    """Timestamp of Libre.fm's newest scrobble, or 0 if none."""
+    """Timestamp of Libre.fm's newest scrobble, or 0 if none.
+
+    Libre.fm's bot protection rejects some datacenter IPs outright
+    (403), so a failed read returns None and the caller falls back to
+    the mirrored-until state file.
+    """
     qs = urllib.parse.urlencode({
         'method': 'user.getrecenttracks', 'user': LF_USER,
         'api_key': api_key, 'limit': '1', 'format': 'json'})
-    payload = http_json(LF_API + '?' + qs)
+    try:
+        payload = http_json(LF_API + '?' + qs)
+    except Exception:
+        return None
     tracks = payload.get('recenttracks', {}).get('track', [])
     if isinstance(tracks, dict):
         tracks = [tracks]
@@ -82,6 +90,23 @@ def librefm_latest_uts(api_key):
         if 'date' in t:
             return int(t['date']['uts'])
     return 0
+
+
+STATE_FILE = os.environ.get('LIBREFM_STATE') or 'librefm_mirrored_until.json'
+
+
+def read_state():
+    try:
+        with open(STATE_FILE) as f:
+            return int(json.load(f)['uts'])
+    except Exception:
+        return 0
+
+
+def write_state(uts):
+    with open(STATE_FILE, 'w') as f:
+        json.dump({'uts': uts}, f)
+        f.write('\n')
 
 
 def fetch_lb_listens(token, since_uts):
@@ -162,6 +187,11 @@ def main():
         sys.exit('LIBREFM_API_KEY is not set.')
 
     latest = librefm_latest_uts(api_key)
+    state = read_state()
+    if latest is None:
+        latest = state
+        print('Libre.fm read unavailable; using mirrored-until state.')
+    latest = max(latest, state)
     print(f'Libre.fm newest scrobble: '
           f'{dt.datetime.fromtimestamp(latest, dt.timezone.utc):%Y-%m-%d %H:%M} UTC')
     plays = fetch_lb_listens(lb_token, latest)
@@ -190,11 +220,15 @@ def main():
             # A dropped response leaves acceptance unknown: re-check what
             # Libre.fm now holds and drop anything already there.
             latest = librefm_latest_uts(api_key)
+            if latest is None:
+                raise
             remaining = [p for p in batch + remaining if p[0] > latest]
             if not remaining:
                 break
             continue
         time.sleep(1.0)
+    if plays:
+        write_state(max(p[0] for p in plays))
     print(f'Submitted {total:,} plays to Libre.fm.')
     print(f'submitted={total}')
 
