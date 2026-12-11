@@ -6,8 +6,11 @@ name: Refresh listening data
 # the LISTENBRAINZ_TOKEN repository secret authenticates the reads, which
 # ListenBrainz's bot protection otherwise challenges from datacenter IPs.
 # The LASTFM_TZ repository variable overrides the export's zone (default UTC).
-# (This workflow read from Last.fm until Dec 2026, when Last.fm began
-# requiring a Pro subscription for API reads.)
+# New listens are also mirrored to Libre.fm (user kambiz), a third
+# listening archive: FastScrobbler no longer offers a Libre.fm
+# destination, so this workflow keeps it current using the LIBREFM_*
+# secrets. (This workflow read from Last.fm until Dec 2026, when
+# Last.fm began requiring a Pro subscription for API reads.)
 on:
   schedule:
     - cron: '17 9 * * *'     # 09:17 UTC daily
@@ -29,6 +32,9 @@ jobs:
       LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_TZ: ${{ vars.LASTFM_TZ }}
+      LIBREFM_API_KEY: ${{ secrets.LIBREFM_API_KEY }}
+      LIBREFM_SECRET: ${{ secrets.LIBREFM_SECRET }}
+      LIBREFM_SESSION: ${{ secrets.LIBREFM_SESSION }}
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +44,13 @@ jobs:
 
       - name: Append new listens
         run: python3 tools/refresh_listenbrainz.py
+
+      # Libre.fm mirroring is best-effort: its server is slow and drops
+      # connections, and a failure here must not block the listens commit.
+      # The script is idempotent, so the next run picks up anything missed.
+      - name: Mirror new listens to Libre.fm
+        continue-on-error: true
+        run: python3 tools/submit_librefm.py
 
       # Artist tags still come from Last.fm, whose reads now need Pro;
       # a failure here must not block the listens commit.
