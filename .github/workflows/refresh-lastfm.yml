@@ -61,7 +61,7 @@ jobs:
       - name: Commit and push
         id: push
         run: |
-          if git diff --quiet -- kambizkamrani_lastfm.csv lastfm_artist_tags.json; then
+          if git diff --quiet -- kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json; then
             echo "No new listens; nothing to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -69,7 +69,7 @@ jobs:
           added=$(git diff --numstat -- kambizkamrani_lastfm.csv | cut -f1)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add kambizkamrani_lastfm.csv lastfm_artist_tags.json
+          git add kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json
           git commit -q -m "Refresh listening data (+${added:-0} listens)"
           # Someone may have pushed since checkout; this job only touches the
           # two data files, so rebasing onto their work is safe.
