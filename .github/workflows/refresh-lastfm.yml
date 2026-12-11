@@ -1,9 +1,13 @@
-name: Refresh Last.fm data
+name: Refresh listening data
 
-# Once a day, append new scrobbles to kambizkamrani_lastfm.csv, fetch genre
+# Once a day, append new listens to kambizkamrani_lastfm.csv, fetch genre
 # tags for any artist new enough to need them, and commit both to master,
-# which redeploys /music. Needs the LASTFM_API_KEY repository secret; the
-# LASTFM_TZ repository variable overrides the export's zone (default UTC).
+# which redeploys /music. Listens come from ListenBrainz (user kambiz);
+# the LISTENBRAINZ_TOKEN repository secret authenticates the reads, which
+# ListenBrainz's bot protection otherwise challenges from datacenter IPs.
+# The LASTFM_TZ repository variable overrides the export's zone (default UTC).
+# (This workflow read from Last.fm until Dec 2026, when Last.fm began
+# requiring a Pro subscription for API reads.)
 on:
   schedule:
     - cron: '17 9 * * *'     # 09:17 UTC daily
@@ -22,41 +26,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
+      LISTENBRAINZ_TOKEN: ${{ secrets.LISTENBRAINZ_TOKEN }}
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_TZ: ${{ vars.LASTFM_TZ }}
     steps:
-      - name: Check for the API key
-        id: key
-        run: |
-          if [ -z "$LASTFM_API_KEY" ]; then
-            echo "::warning::LASTFM_API_KEY secret is not set; skipping the refresh. Add it under Settings → Secrets and variables → Actions."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v4
-        if: steps.key.outputs.ok == 'true'
 
       - uses: actions/setup-python@v5
-        if: steps.key.outputs.ok == 'true'
         with:
           python-version: '3.12'
 
-      - name: Append new scrobbles
-        if: steps.key.outputs.ok == 'true'
-        run: python3 tools/refresh_lastfm.py
+      - name: Append new listens
+        run: python3 tools/refresh_listenbrainz.py
 
+      # Artist tags still come from Last.fm, whose reads now need Pro;
+      # a failure here must not block the listens commit.
       - name: Fetch tags for new artists
-        if: steps.key.outputs.ok == 'true'
+        continue-on-error: true
         run: python3 tools/fetch_lastfm_tags.py
 
       - name: Commit and push
         id: push
-        if: steps.key.outputs.ok == 'true'
         run: |
           if git diff --quiet -- kambizkamrani_lastfm.csv lastfm_artist_tags.json; then
-            echo "No new scrobbles; nothing to commit."
+            echo "No new listens; nothing to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -64,7 +57,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add kambizkamrani_lastfm.csv lastfm_artist_tags.json
-          git commit -q -m "Refresh Last.fm data (+${added:-0} scrobbles)"
+          git commit -q -m "Refresh listening data (+${added:-0} listens)"
           # Someone may have pushed since checkout; this job only touches the
           # two data files, so rebasing onto their work is safe.
           for i in 1 2 3; do
