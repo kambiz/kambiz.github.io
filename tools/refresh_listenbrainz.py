@@ -70,38 +70,35 @@ def format_ts(d):
 
 
 def api_get(path, token, timeout=30):
-    headers = {
-        'User-Agent': 'kambiz.github.io-scrobble-refresh/1.0 (kambiz@gmail.com)',
-        'Accept': 'application/json',
-    }
-    if token:
-        headers['Authorization'] = f'Token {token}'
-    req = urllib.request.Request(API_ROOT + path, headers=headers)
-    for attempt in range(4):
+    # Retry transient/bot-check failures longer, and if authenticated
+    # requests keep failing, fall back to unauthenticated (reads are public).
+    for attempt in range(8):
+        use_token = token if attempt < 4 else None
+        headers = {
+            'User-Agent': 'kambiz.github.io-scrobble-refresh/1.0 (kambiz@gmail.com)',
+            'Accept': 'application/json',
+        }
+        if use_token:
+            headers['Authorization'] = f'Token {use_token}'
+        req = urllib.request.Request(API_ROOT + path, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = resp.read().decode('utf-8', 'replace')
         except urllib.error.HTTPError as exc:
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(5 * 2 ** attempt)
-                continue
+            if attempt < 7 and exc.code in (401, 403, 429, 500, 502, 503, 504):
+                time.sleep(min(60, 5 * 2 ** attempt)); continue
             sys.exit(f'HTTP {exc.code} from ListenBrainz for {path}: {exc.reason}')
         except (urllib.error.URLError, TimeoutError):
-            if attempt < 3:
-                time.sleep(5 * 2 ** attempt)
-                continue
+            if attempt < 7:
+                time.sleep(min(60, 5 * 2 ** attempt)); continue
             raise
         try:
             return json.loads(body)
         except json.JSONDecodeError:
-            # The bot-protection interstitial is HTML, not JSON.
-            if attempt < 3:
-                time.sleep(5 * 2 ** attempt)
-                continue
-            sys.exit('ListenBrainz returned a non-JSON response (bot check?). '
-                     'Set LISTENBRAINZ_TOKEN so requests are authenticated.')
+            if attempt < 7:
+                time.sleep(min(60, 5 * 2 ** attempt)); continue
+            sys.exit('ListenBrainz returned a non-JSON response (bot check?).')
     raise RuntimeError('unreachable')
-
 
 def fetch_listens(user, token, since_uts):
     """Every listen at or after since_uts, as (uts, artist, album, track).
