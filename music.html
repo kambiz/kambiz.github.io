@@ -33,6 +33,13 @@ permalink: /music/
 })();
 </script>
 <title>Listening History</title>
+<!-- Start the downloads now, alongside Chart.js. "no-cache" asks the server
+     whether the copy already held is current, instead of fetching it again. -->
+<script>
+var csvRequest  = fetch('/kambizkamrani_lastfm.csv', { cache:'no-cache' });
+var tagsRequest = fetch('/lastfm_artist_tags.json', { cache:'no-cache' });
+csvRequest.catch(function(){}); tagsRequest.catch(function(){});   // handled in boot()
+</script>
 <script src="/assets/js/chart-4.4.0.umd.js"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -1118,7 +1125,7 @@ function renderDashboard(D, lastModified) {
         { v:comma(T.scrobbles),      l:'Scrobbles' },
         { v:comma(T.artists),        l:'Artists' },
         { v:comma(T.albums),         l:'Albums' },
-        { v:T.eraActivePct + '%',    l:`Days with music since ${ERA_START_TEXT}` }
+        { v:T.eraActivePct + '%',    l:`Days with music since ${ERA_START.getFullYear()}` }
     ];
 
     app.innerHTML = `
@@ -1143,25 +1150,25 @@ function renderDashboard(D, lastModified) {
         <div class="chart-container">
             <h2>Time of day</h2>
             <div class="description">Share of weekday and weekend listening by hour, since ${ERA_START_TEXT}.</div>
-            <div style="position:relative; height:300px"><canvas id="clockLineChart"></canvas></div>
+            <div style="position:relative; height:300px"><canvas role="img" aria-label="Time of day chart" id="clockLineChart"></canvas></div>
         </div>
 
         <div class="chart-container">
             <h2>Scrobbles per month</h2>
             <div class="description">The shaded stretch is a largely dormant account.</div>
-            <canvas id="monthlyChart"></canvas>
+            <canvas role="img" aria-label="Scrobbles per month chart" id="monthlyChart"></canvas>
         </div>
 
         <div class="chart-container tall">
             <h2>Genre by year</h2>
             <div class="description">Each year's listening, split by the artist's main genre.</div>
-            <canvas id="genreStackChart"></canvas>
+            <canvas role="img" aria-label="Genre by year chart" id="genreStackChart"></canvas>
         </div>
 
         <div class="chart-container tall">
             <h2>New artists</h2>
             <div class="description">Artists first heard each year, and their share of that year's plays, from the second year of data.</div>
-            <canvas id="discoveryChart"></canvas>
+            <canvas role="img" aria-label="New artists chart" id="discoveryChart"></canvas>
         </div>
 
         <div class="chart-container">
@@ -1491,12 +1498,11 @@ function esc(s) {
 async function boot() {
     showLoading();
 
-    let csvText = null, lastModified = null;
+    let res = null, lastModified = null;
     try {
-        const res = await fetch(CSV_FILENAME, { cache:'no-store' });
+        res = await csvRequest;
         if (!res.ok) throw new Error(`HTTP ${res.status} – ${res.statusText}`);
         lastModified = res.headers.get('Last-Modified') || new Date().toISOString();
-        csvText = await res.text();
     } catch (fetchErr) {
         try {
             const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
@@ -1515,7 +1521,7 @@ async function boot() {
     // and the coverage panel says exactly what was loaded.
     let tagIndex = null, tagsStamp = 'none';
     try {
-        const res = await fetch(TAGS_FILENAME, { cache:'no-store' });
+        const res = await tagsRequest;
         if (res.ok) {
             const payload = await res.json();
             tagIndex  = payload.artists || null;
@@ -1527,6 +1533,21 @@ async function boot() {
     } catch (e) {
         console.info(`${TAGS_FILENAME} could not be read - using the curated genre list only.`, e.message);
     }
+
+    // Cache is keyed on the file's Last-Modified (and the tags' stamp). Checked
+    // before the CSV is read, so a repeat visit never has to parse it.
+    try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+        if (cached?.lastModified === lastModified && cached?.tagsStamp === tagsStamp) {
+            console.log('Cache hit — skipping re-processing.');
+            renderDashboard(cached.data, cached.lastModified);
+            return;
+        }
+    } catch (_) {}
+
+    let csvText;
+    try { csvText = await res.text(); }
+    catch (e) { showError(e.message); return; }
 
     const raw = parseCSV(csvText);
     if (!raw.length) { showValidationError('The file is empty.'); return; }
@@ -1551,22 +1572,10 @@ async function boot() {
     }
     if (skipped) console.warn(`Skipped ${skipped} unparseable row(s).`);
 
-    // Cache is keyed on the file's Last-Modified and row count, so a new export
-    // invalidates it automatically — drop in a fresh CSV and the page follows.
-    try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached?.lastModified === lastModified && cached?.rowCount === recs.length
-            && cached?.tagsStamp === tagsStamp) {
-            console.log('Cache hit — skipping re-processing.');
-            renderDashboard(cached.data, cached.lastModified);
-            return;
-        }
-    } catch (_) {}
-
     const processed = processData(recs, tagIndex);
     try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({
-            data:processed, lastModified, rowCount:recs.length, tagsStamp,
+            data:processed, lastModified, tagsStamp,
             cachedAt:new Date().toISOString()
         }));
     } catch (e) {
