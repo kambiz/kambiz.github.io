@@ -26,6 +26,12 @@ same check.
 
 `README.md` covers refreshing the two datasets and `tools/fetch_lastfm_tags.py`.
 
+Both dashboards are deliberately short (the user asked for less clutter):
+a few stat figures, about five charts and one-line captions, with no essays.
+Don't add charts or commentary unless asked. Some fields `processData()`
+computes are no longer drawn. `404.html`, `sitemap.xml` and `robots.txt` are
+at the root; add new top-level pages to the sitemap.
+
 ## Build and preview
 
 ```sh
@@ -115,7 +121,7 @@ still copied into every page, so keep those copies in sync.
   maps to `#e0574a`. On `themechange`, `applyChartTheme()` re-maps every
   registered chart and calls `update('none')`.
 - Colours painted at draw time by custom plugins go through `ink(color)`.
-- Non-Chart.js visuals (calendars, the music hour heatmap) read the theme when
+- Non-Chart.js visuals (the calendars) read the theme when
   drawn and are redrawn on `themechange`.
 - Test all four states when changing any of this: light load, dark load,
   toggled to dark, toggled back. Dark-on-load and toggled-dark must match.

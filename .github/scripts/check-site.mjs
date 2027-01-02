@@ -16,8 +16,8 @@ const PAGES = [
   { path: '/', charts: 0 },
   { path: '/blog/', charts: 0 },
   { path: '/cv/', charts: 0 },
-  { path: '/exercise/', charts: 10 },
-  { path: '/music/', charts: 10 },
+  { path: '/exercise/', charts: 4 },
+  { path: '/music/', charts: 4 },
 ];
 
 // Every colour each chart resolves to, keyed by canvas id.
