@@ -17,7 +17,7 @@ same check.
 | Page | File | Notes |
 |---|---|---|
 | `/` | `index.html` | Bio, theme-matched portrait (`assets/img/portrait-{light,dark}.webp`) |
-| `/cv/` | `cv/index.html` | Static content plus two Chart.js charts, and a download link for the PDF |
+| `/cv/` | `cv/index.html` | Static text lists (no charts or cards, by the user's choice), and a download link for the PDF |
 | `/cv/Kambiz-Kamrani-CV.pdf` | `cv/Kambiz-Kamrani-CV.pdf` | Plain print-style CV, built from `tools/cv-pdf/` (see below) |
 | `/blog/` | `blog/index.html` | Post list via Liquid. Hidden while `_posts/` is empty (see below) |
 | `/blog/<year>/<slug>/` | `_posts/*.md` | Rendered through `_layouts/post.html` |
@@ -49,7 +49,7 @@ JavaScript. Two adjacent braces in dense object literals (`scales:{{x:1}}`)
 are read as a Liquid expression and silently rendered to nothing. The build
 passes, the deploy succeeds, and the dashboard renders blank.
 
-So the main script in `cv/index.html`, `exercise.html` and `music.html` sits
+So the main script in `exercise.html` and `music.html` sits
 inside a `{% raw %}` … `{% endraw %}` guard:
 
 - Put new JS **inside** the guard.
@@ -152,8 +152,7 @@ so it is a **committed build artifact**, made from a separate print layout.
 - **Content lives in two places.** `cv/index.html` is the web page;
   `tools/cv-pdf/cv.html` is the print layout (Jekyll skips that folder). When
   the CV's content changes, edit **both**, then rebuild and commit the PDF.
-  Education and training dates exist only in the career chart's script on the
-  page (not in its HTML), so they need the same care.
+ 
 - **Rebuild:** build the site, serve `_site`, then
   `node tools/cv-pdf/build.mjs` (it takes the site URL, default
   `http://127.0.0.1:8123`; Playwright + Chromium as for the site check). It
@@ -162,7 +161,7 @@ so it is a **committed build artifact**, made from a separate print layout.
 - **The site check enforces it.** It fails if the link or PDF is missing, or if
   `source.sha256` no longer matches a fingerprint of the page's text and link
   targets (`tools/cv-pdf/source-hash.mjs`). Styling-only edits don't trigger
-  it; stat cards, nav, footer and charts are left out of the fingerprint.
+  it; nav and footer are left out of the fingerprint.
 - **The PDF deliberately differs from the page in one way:** its publications
   are a bulleted list, not a numbered one. (Neither lists hospital privileges
   or call coverage: the user asked for them removed from both.) Medical licensure (Arizona #57305,
@@ -176,7 +175,7 @@ so it is a **committed build artifact**, made from a separate print layout.
   numbers or anything patient-level. The spreadsheet and the Procedure Report
   PDF it came from are not in the repo. The report (Nov 2023 – Nov 2025,
   procedure-level ICD-10-PCS counts, a different window and unit) is not merged
-  in, because the two overlap. Per-year figures are counts ÷ 1.59 years. Open cases are grouped so none is counted twice: abscess drainage is one "surgical debridement" line, all colectomies one line. Refresh
+  in, because the two overlap. Yearly averages (counts ÷ 1.59 years) are given in the section's intro sentence only, not per row. Open cases are grouped so none is counted twice: abscess drainage is one "surgical debridement" line, all colectomies one line. Refresh
   both files and the PDF from a new log; ask the user for it.
 - **Contact details are deliberately absent** (email, phone, address): none is
   on the site, and the PDF is public. Add them only if the user asks.
