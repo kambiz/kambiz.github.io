@@ -85,9 +85,6 @@ a:hover { opacity:.6; }
 .header-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
 .header .creds { white-space:nowrap; } /* wrap the credentials as a unit, not one orphaned on a line */
 .header .subtitle { font-size:.95em; color:var(--muted); }
-.header .nav-link { font-size:.78em; color:var(--faint); }
-.header .nav-link a { color:var(--faint); }
-.header .nav-link .current { color:var(--muted); font-weight:600; }
 .pdf-link {
   display:inline-flex; align-items:center; gap:8px; margin-top:18px;
   border:1px solid var(--border); padding:6px 14px;
@@ -137,6 +134,11 @@ table.ops tr.grp td { font-weight:700; padding-top:10px; }
   .row { flex-direction:column; margin-bottom:10px; }
   .theme-toggle { top:12px; right:12px; width:32px; height:32px; }
 }
+/* ── Navigation ── */
+.nav-link { font-size:.85em; color:var(--muted); }
+.nav-link a { color:var(--muted); text-decoration:none; }
+.nav-link a:hover { color:var(--fg); text-decoration:underline; opacity:1; }
+.nav-link .current { color:var(--fg); font-weight:600; }
 </style>
 </head>
 <body>
@@ -193,7 +195,7 @@ table.ops tr.grp td { font-weight:700; padding-top:10px; }
 <div class="row"><span><strong>Basic Life Support (BLS) Provider</strong> &middot; American Heart Association</span><span class="when">Valid November 2025 &ndash; November 2027</span></div>
 
 <h2>Operative Experience</h2>
-<p class="plain">243 cases as primary surgeon, January 11, 2025 &ndash; August 15, 2026: 98 in 2025 and 145 in 2026 through August 15. Yearly average about 153 (laparoscopic 117, robotic 11, open 22).</p>
+<p class="plain">243 cases as primary surgeon, January 11, 2025 &ndash; August 15, 2026: 98 in 2025 and 145 in 2026 through August 15. Yearly average about 153.</p>
 <table class="ops">
 <tbody>
 <tr class="grp"><th>Laparoscopic</th><td>187</td></tr>

@@ -91,10 +91,6 @@ a { color:inherit; text-underline-offset:2px; }
 .header-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
 .header .subtitle { font-size:.95em; color:var(--muted); }
 .last-updated { font-size:.78em; color:var(--faint); font-style:italic; }
-.nav-link { font-size:.78em; color:var(--faint); }
-.nav-link a { color:var(--faint); text-decoration:none; }
-.nav-link a:hover { color:var(--fg); text-decoration:underline; }
-.nav-link .current { color:var(--muted); font-weight:600; }
 
 /* ── Stat cards ── */
 .stats-grid {
@@ -260,6 +256,12 @@ canvas.panels3 { max-height:720px; }
 .chart-container h2 { font-size:1.05em; }
 .takeaway { border-top:0; }
 .cal-head { flex-wrap:wrap; gap:0 12px; }
+/* ── Navigation ── */
+.nav-link { font-size:.85em; color:var(--muted); }
+.nav-link a { color:var(--muted); text-decoration:none; }
+.nav-link a:hover { color:var(--fg); text-decoration:underline; opacity:1; }
+.nav-link .current { color:var(--fg); font-weight:600; }
+.site-name { display:block; font-size:.85em; font-weight:600; color:var(--muted); text-decoration:none; margin-bottom:4px; }
 </style>
 </head>
 <body>
@@ -1550,8 +1552,11 @@ function renderDashboard(data, lastModified) {
     const cycling     = disciplineStats.cycling;
     const progression = cycling.summary;
     const efficiency  = cycling.efficiency;
+    // "2023-09" → "Sep 2023"
+    const monthName = k => new Date(+k.slice(0,4), +k.slice(5,7) - 1, 1)
+        .toLocaleDateString('en-US', { month:'short', year:'numeric' });
     const cyclingTrend = {
-        labels: cycling.trend.labels, power: cycling.trend.perf, powerStd: cycling.trend.perfStd,
+        labels: cycling.trend.labels.map(monthName), power: cycling.trend.perf, powerStd: cycling.trend.perfStd,
         hr: cycling.trend.hr, hrStd: cycling.trend.hrStd, count: cycling.trend.count
     };
     // The export's own last workout, not the file's Last-Modified header: on
@@ -1561,6 +1566,7 @@ function renderDashboard(data, lastModified) {
 
     app.innerHTML = `
         <div class="header">
+            <a class="site-name" href="/">Kambiz Kamrani</a>
             <h1>Peloton Workout Analysis</h1>
             <div class="header-meta">
                 <span class="subtitle">${stats.firstDate} – ${stats.lastDate}</span>
@@ -1611,7 +1617,7 @@ function renderDashboard(data, lastModified) {
         { v: stats.totalWorkouts.toLocaleString(),                   l: 'Workouts' },
         { v: Math.round(stats.totalHours).toLocaleString() + ' hrs', l: 'Time trained' },
         { v: progression.powerNow + 'W',                             l: 'Current avg power' },
-        { v: signed(progression.effPct, '%'),                        l: 'Aerobic efficiency' }
+        { v: Math.round(stats.cyclingDistance).toLocaleString() + ' mi', l: 'Miles cycled' }
     ].forEach(s => {
         const d = document.createElement('div');
         d.className = 'stat-card';
@@ -1754,7 +1760,7 @@ function renderDashboard(data, lastModified) {
     // 9b · Monthly training mix — stacked hours + cycling's share
     new Chart(document.getElementById('mixChart'),{
         data:{
-            labels: monthlyHours.labels,
+            labels: monthlyHours.labels.map(monthName),
             datasets: [
                 // Each legend entry carries the discipline's all-time hours and
                 // sessions, which used to be a chart of its own ("Where the Time Goes").

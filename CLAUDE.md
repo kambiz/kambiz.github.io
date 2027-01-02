@@ -77,7 +77,7 @@ still copied into every page, so keep those copies in sync.
   `<span class="current">` instead of a link. Add, rename or reorder pages in
   the YAML only.
 - **Footer:** `_includes/footer.html`, a horizontal social row (GitHub,
-  Twitter, LinkedIn, Last.fm, Strava) above "Kambiz Kamrani ·
+  LinkedIn, ORCID, Google Scholar) above "Kambiz Kamrani ·
   kambiz.github.io". It takes an optional one-line note shown above the row:
   `note="…"` for static text, or `slot=true` to reserve an empty
   `.footer-note` that JS fills in.
@@ -91,7 +91,7 @@ still copied into every page, so keep those copies in sync.
   in each page's `<style>`.
 - **Blog visibility:** while `_posts/` is empty the blog hides itself. The
   Blog nav entry (`needs_posts: true` in `_data/nav.yml`) and the home page's
-  "I post things here" clause are left out, and `/blog/` carries `noindex`.
+  "I also write here" clause are left out, and `/blog/` carries `noindex`.
   The first post brings all three back, with no other edits needed.
   `_layouts/post.html` copies the theme tokens and toggle like every other
   page, so keep it in sync with them.
