@@ -75,7 +75,7 @@ def api_get(path, token, timeout=30):
     for attempt in range(8):
         use_token = token if attempt < 4 else None
         headers = {
-            'User-Agent': 'kambiz.github.io-scrobble-refresh/1.0 (kambiz@gmail.com)',
+            'User-Agent': 'kambiz.github.io-scrobble-refresh/1.0 (+https://kambiz.github.io)',
             'Accept': 'application/json',
         }
         if use_token:

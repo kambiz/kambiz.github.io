@@ -37,7 +37,7 @@ LB_API = 'https://api.listenbrainz.org/1/'
 LF_API = 'https://libre.fm/2.0/'
 LB_USER = os.environ.get('LISTENBRAINZ_USER') or 'kambiz'
 LF_USER = os.environ.get('LIBREFM_USER') or 'kambiz'
-UA = 'kambiz.github.io-scrobble-refresh/1.0 (kambiz@gmail.com)'
+UA = 'kambiz.github.io-scrobble-refresh/1.0 (+https://kambiz.github.io)'
 
 
 def http_json(url, data=None, headers=None, timeout=60):
