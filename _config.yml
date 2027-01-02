@@ -33,3 +33,5 @@ exclude:
   - node_modules/
   # Print layout for the downloadable CV; tools/cv-pdf/build.mjs renders it to cv/*.pdf
   - tools/cv-pdf/
+  # Run by the daily refresh to make lastfm_summary.json
+  - tools/build_music_summary.mjs

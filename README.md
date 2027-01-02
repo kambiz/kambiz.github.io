@@ -87,16 +87,21 @@ artist,album,track,"20 Sep 2026, 23:49"
 
 ### Genre labels (optional)
 
+`/music` doesn't read the CSV itself: it draws `lastfm_summary.json`, which
+the daily job rebuilds. After editing the CSV, the tags or the script by hand,
+run `node tools/build_music_summary.mjs` and commit the result. The site check
+fails if the summary is out of date.
+
 The scrobble export has no genre column — Last.fm attaches genre to the
 *artist*, as community tags. `/music` therefore resolves each artist to a single
 genre in this order:
 
-1. A hand-curated list inside `music.html` (~220 artists, about 55% of plays).
+1. A hand-curated list inside `tools/build_music_summary.mjs` (~220 artists, about 55% of plays).
    It deliberately overrides the crowd, which is unreliable exactly where it
    matters: short artist names collide, and non-Western music gets flattened
    into "world".
 2. `lastfm_artist_tags.json`, if present — top tags from the Last.fm API, mapped
-   through the taxonomy in `music.html` and resolved to the highest-weighted tag
+   through the taxonomy in the same script and resolved to the highest-weighted tag
    that maps to anything.
 3. `Unclassified`, stated plainly rather than guessed at.
 
@@ -110,7 +115,7 @@ python3 tools/fetch_lastfm_tags.py
 
 The run is rate-limited, resumable and incremental — it only fetches artists it
 does not already have, so re-running after a new export is cheap. It stores raw
-tags rather than genres, so the taxonomy can be changed in `music.html` without
+tags rather than genres, so the taxonomy can be changed there without
 re-fetching anything. Commit the JSON next to the CSV.
 
 The API key is read from the environment and is never written to the file. Only

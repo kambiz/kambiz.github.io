@@ -22,7 +22,7 @@ same check.
 | `/blog/` | `blog/index.html` | Post list via Liquid. Hidden while `_posts/` is empty (see below) |
 | `/blog/<year>/<slug>/` | `_posts/*.md` | Rendered through `_layouts/post.html` |
 | `/exercise/` | `exercise.html` | Peloton dashboard from `kambizkamrani_workouts.csv` |
-| `/music/` | `music.html` | Last.fm dashboard from `kambizkamrani_lastfm.csv` (+ `lastfm_artist_tags.json`) |
+| `/music/` | `music.html` | Last.fm dashboard from `kambizkamrani_lastfm.csv` (via `lastfm_summary.json`, see Data and caching) |
 
 `README.md` covers refreshing the two datasets and `tools/fetch_lastfm_tags.py`.
 
@@ -128,11 +128,15 @@ still copied into every page, so keep those copies in sync.
 
 ## Data and caching
 
-- Both dashboards cache processed data in `localStorage` under a versioned key
-  (`CACHE_KEY` near the top of each script, e.g. `peloton_cache_v16`,
-  `lastfm_cache_v2`), invalidated automatically by the file's
-  `Last-Modified`, which is checked before the CSV is read. The downloads start
-  from a small script in `<head>`. Bump the version **only** when the processed
+- `/music` draws `lastfm_summary.json` and never reads the CSV. All its
+  number-crunching and the genre taxonomy are in
+  `tools/build_music_summary.mjs`. After changing that script, the CSV or the
+  tags, run it and commit the summary (the site check runs it with `--check`).
+  The daily refresh rebuilds it.
+- The Exercise dashboard caches processed data in `localStorage` under a versioned key
+  (`CACHE_KEY` near the top of its script, e.g. `peloton_cache_v16`), invalidated automatically by the file's
+  `Last-Modified`, which is checked before the CSV is read. Both pages start
+  their download from a small script in `<head>`. Bump the version **only** when the processed
   data's shape changes, not for styling or chart changes, since a bump makes
   every visitor re-parse the CSV.
 - The Last.fm data refreshes itself. `.github/workflows/refresh-lastfm.yml`
