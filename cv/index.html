@@ -11,12 +11,12 @@ permalink: /cv/
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Acute care surgeon with Banner Medical Group in Greater Phoenix, AZ: career timeline, board certifications, publications and professional memberships.">
+<meta name="description" content="Acute care surgeon with Banner Medical Group in Greater Phoenix, AZ: training, licensure, operative experience and publications.">
 <link rel="canonical" href="https://kambiz.github.io/cv/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kambiz Kamrani">
 <meta property="og:title" content="Curriculum Vitae — Kambiz Kamrani, MD, MS, FACS">
-<meta property="og:description" content="Acute care surgeon with Banner Medical Group in Greater Phoenix, AZ: career timeline, board certifications, publications and professional memberships.">
+<meta property="og:description" content="Acute care surgeon with Banner Medical Group in Greater Phoenix, AZ: training, licensure, operative experience and publications.">
 <meta property="og:url" content="https://kambiz.github.io/cv/">
 <meta property="og:image" content="https://kambiz.github.io/assets/img/social-card.png">
 <meta property="og:image:width" content="1200">
@@ -34,7 +34,6 @@ permalink: /cv/
 </script>
 <title>Curriculum Vitae — Kambiz Kamrani, MD, MS, FACS</title>
 <link rel="alternate" type="application/pdf" href="/cv/Kambiz-Kamrani-CV.pdf" title="Curriculum vitae (PDF)">
-<script src="/assets/js/chart-4.4.0.umd.js"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 
@@ -76,9 +75,12 @@ a:hover { opacity:.6; }
   display:flex; align-items:center; justify-content:center;
 }
 .theme-toggle:hover { background:var(--bg-alt); }
+.theme-toggle svg { width:17px; height:17px; }
+.theme-toggle .sun, :root[data-theme="dark"] .theme-toggle .moon { display:none; }
+:root[data-theme="dark"] .theme-toggle .sun { display:block; }
 
 /* ── Header ── */
-.header { border-bottom:2px solid var(--border-strong); padding-bottom:28px; margin-bottom:44px; }
+.header { border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:8px; }
 .header h1 { font-size:2.4em; font-weight:700; letter-spacing:-.5px; margin-bottom:6px; }
 .header-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
 .header .creds { white-space:nowrap; } /* wrap the credentials as a unit, not one orphaned on a line */
@@ -88,87 +90,37 @@ a:hover { opacity:.6; }
 .header .nav-link .current { color:var(--muted); font-weight:600; }
 .pdf-link {
   display:inline-flex; align-items:center; gap:8px; margin-top:18px;
-  border:2px solid var(--border-strong); padding:7px 15px;
+  border:1px solid var(--border); padding:6px 14px;
   font-size:.82em; font-weight:600; text-decoration:none; transition:background .15s;
 }
 .pdf-link:hover { opacity:1; background:var(--bg-alt); }
 .pdf-link svg { width:15px; height:15px; flex:none; }
 
-/* ── Stat cards ── */
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:48px; }
-.stat-card { border:2px solid var(--border-strong); padding:22px 14px; text-align:center; transition:background .15s; }
-.stat-card:hover { background:var(--bg-alt); }
-.stat-card .value { font-size:2em; font-weight:700; margin-bottom:5px; font-variant-numeric:tabular-nums; line-height:1.1; }
-.stat-card .label { font-size:.75em; text-transform:uppercase; letter-spacing:1.1px; color:var(--muted); }
-.stat-card.accent { border-color:var(--accent); }
-.stat-card.accent .value { color:var(--accent); }
-
-/* ── Section heads ── */
-.ops-note { font-size:.85em; color:var(--muted); margin:0 0 14px; }
-table.ops { width:100%; border-collapse:collapse; font-size:.92em; margin-bottom:14px; }
-table.ops thead th { text-align:left; font-size:.75em; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:600; padding:0 0 6px; border-bottom:1px solid var(--border-strong); }
-table.ops td, table.ops th { padding:5px 0; text-align:left; }
-table.ops td:nth-child(n+2), table.ops thead th:nth-child(n+2) { text-align:right; width:6.5em; }
-table.ops tbody th { font-weight:400; padding-left:14px; }
-table.ops tr.grp th { font-weight:700; padding-left:0; padding-top:12px; }
-table.ops tr.grp td { font-weight:700; padding-top:12px; }
-.section-head { margin:56px 0 24px; padding-bottom:10px; border-bottom:2px solid var(--border-strong); }
-.section-head:first-of-type { margin-top:0; }
-.section-head h2 { font-size:1.35em; font-weight:700; letter-spacing:-.3px; }
-.section-head p { font-size:.85em; color:var(--muted); margin-top:3px; }
-
-/* ── Chart containers ── */
-.chart-container { border:1px solid var(--border); padding:24px; margin-bottom:28px; background:var(--bg); }
-.chart-container.feature { border:2px solid var(--border-strong); }
-.chart-wrap { position:relative; }
-canvas { max-width:100%; display:block; }
-
-/* ── Takeaway strip ── */
-.takeaway { display:flex; flex-wrap:wrap; gap:0; margin-top:18px; border-top:1px solid var(--border-soft); padding-top:14px; }
-.takeaway div { flex:1 1 130px; padding:0 14px; border-left:1px solid var(--border-soft); }
-.takeaway div:first-child { border-left:0; padding-left:0; }
-.takeaway .k { font-size:.68em; text-transform:uppercase; letter-spacing:1px; color:var(--faint); display:block; }
-.takeaway .v { font-size:1.25em; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.3; }
-
-/* ── Insight box ── */
-.insight-box {
-  border-left:3px solid var(--border-strong); padding:14px 20px;
-  margin:0 0 36px; background:var(--bg-soft);
-  font-size:.88em; line-height:1.75;
+/* ── Sections ── */
+h2 {
+  font-size:.8em; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+  margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--border);
 }
-.insight-box strong { font-weight:700; }
+h3 { font-size:.9em; font-weight:600; margin:18px 0 4px; }
 
-/* ── Sub-head within section ── */
-.sub-head {
-  font-size:.78em; font-weight:700; text-transform:uppercase;
-  letter-spacing:.09em; margin:28px 0 10px;
-  padding-bottom:6px; border-bottom:1px solid var(--border);
-}
+/* ── Entries: what on the left, when on the right ── */
+.row { display:flex; justify-content:space-between; align-items:baseline; gap:4px 24px; margin-bottom:6px; font-size:.92em; }
+.when { flex:none; color:var(--muted); font-variant-numeric:tabular-nums; }
+.note { font-size:.85em; color:var(--muted); }
+p.plain { font-size:.92em; }
 
-/* ── Publication list ── */
-.pub-list { list-style:none; margin:0 0 28px; }
-.pub-list li { padding:11px 0; border-bottom:1px solid var(--border-soft); font-size:.88em; line-height:1.55; }
-.pub-list li:last-child { border-bottom:0; }
-.pub-meta { display:block; color:var(--muted); font-size:.9em; margin-top:3px; }
+/* ── Operative table ── */
+table.ops { width:100%; max-width:560px; border-collapse:collapse; font-size:.92em; margin:8px 0 10px; }
+table.ops th, table.ops td { padding:2px 0; text-align:left; font-weight:400; }
+table.ops td { text-align:right; font-variant-numeric:tabular-nums; }
+table.ops tbody th { padding-left:16px; }
+table.ops tr.grp th { font-weight:700; padding-left:0; padding-top:10px; }
+table.ops tr.grp td { font-weight:700; padding-top:10px; }
 
-/* ── Compact list (case reports, abstracts) ── */
-.compact-list { list-style:none; margin:0 0 28px; }
-.compact-list li { padding:5px 0; border-bottom:1px solid var(--border-softer); font-size:.82em; color:var(--muted); line-height:1.45; }
-.compact-list li:last-child { border-bottom:0; }
-.compact-list a { color:var(--fg); }
-.compact-list .year { color:var(--faint); font-size:.93em; }
-
-/* ── Service entries ── */
-.entry { margin-bottom:20px; }
-.entry strong { font-size:.93em; display:block; }
-.entry .meta { font-size:.8em; color:var(--faint); }
-.entry .note { font-size:.83em; color:var(--muted); margin-top:3px; line-height:1.5; }
-
-/* ── Legend row ── */
-.chart-legend { display:flex; gap:20px; flex-wrap:wrap; margin-top:14px; font-size:.78em; color:var(--muted); }
-.chart-legend span { display:flex; align-items:center; gap:6px; }
-.chart-legend .dot { width:11px; height:11px; border-radius:50%; display:inline-block; }
-.chart-legend .tri { width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:12px solid; display:inline-block; }
+/* ── Publications ── */
+.pubs { list-style:none; }
+.pubs li { font-size:.88em; line-height:1.5; margin-bottom:8px; }
+.pubs .src { color:var(--muted); }
 
 /* ── Footer ── */
 .footer { text-align:center; margin-top:56px; padding-top:24px; border-top:1px solid var(--border); color:var(--faint); font-size:.82em; }
@@ -182,33 +134,24 @@ canvas { max-width:100%; display:block; }
 @media(max-width:700px){
   body { padding:24px 14px; }
   .header h1 { font-size:1.65em; }
-  .stats-grid { grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:32px; }
-  .stat-card { padding:16px 10px; }
-  .stat-card .value { font-size:1.5em; }
-  .takeaway div { flex:1 1 50%; border-left:0; padding:5px 0; }
-  .section-head { margin:36px 0 18px; }
+  .row { flex-direction:column; margin-bottom:10px; }
   .theme-toggle { top:12px; right:12px; width:32px; height:32px; }
 }
 </style>
 </head>
 <body>
-<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+<button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <script>
 (function () {
   // Deliberately independent of the Chart.js-dependent script below: the
   // toggle itself must keep working even if Chart.js fails to load.
   var btn = document.getElementById('theme-toggle');
-  function render() {
-    btn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
-  }
   btn.addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
-    render();
     document.dispatchEvent(new CustomEvent('themechange'));
   });
-  render();
 })();
 </script>
 <div class="container">
@@ -226,423 +169,97 @@ canvas { max-width:100%; display:block; }
   </a>
 </div>
 
-<!-- ── Stat cards ─────────────────────────────────────────────── -->
-<div class="stats-grid">
-  <div class="stat-card accent">
-    <div class="value">ABS</div>
-    <div class="label">Board Certified Surgery &middot; 2019</div>
-  </div>
-  <div class="stat-card">
-    <div class="value">FACS</div>
-    <div class="label">Fellow, American College of Surgeons</div>
-  </div>
-  <div class="stat-card">
-    <div class="value" id="years-practice">6+</div>
-    <div class="label">Years Acute Care Practice</div>
-  </div>
-  <div class="stat-card">
-    <div class="value">14</div>
-    <div class="label">Publications &amp; Abstracts</div>
-  </div>
-</div>
+<h2>Experience</h2>
+<div class="row"><span><strong>Acute Care Surgeon</strong>, Banner Medical Group, Greater Phoenix, AZ</span><span class="when">Aug 2020 &ndash; Present</span></div>
+<p class="note">Acute care and emergency general surgery, including robotic-assisted, laparoscopic, and open procedures.</p>
 
-<!-- ── Career Timeline ────────────────────────────────────────── -->
-<div class="section-head">
-  <h2>Career Timeline</h2>
-  <p>Education, training, and clinical practice &middot; 2000–present</p>
-</div>
+<h2>Postgraduate Training</h2>
+<div class="row"><span><strong>Transplant Fellow</strong>, Mayo Clinic</span><span class="when">2019 &ndash; 2020</span></div>
+<div class="row"><span><strong>General Surgery Resident</strong>, Monmouth Medical Center</span><span class="when">2013 &ndash; 2019</span></div>
 
-<div class="chart-container feature">
-  <div class="chart-wrap" style="height:150px">
-    <canvas id="career-chart"></canvas>
-  </div>
-  <div class="takeaway">
-    <div><span class="k">B.A.</span><span class="v">UCSC · 2004</span></div>
-    <div><span class="k">M.S.</span><span class="v">CSUEB · 2008</span></div>
-    <div><span class="k">M.D.</span><span class="v">St. George's · 2013</span></div>
-    <div><span class="k">Residency</span><span class="v">Monmouth · 2019</span></div>
-    <div><span class="k">Fellowship</span><span class="v">Mayo Clinic · 2020</span></div>
-    <div><span class="k">Practice</span><span class="v">Banner · 2020–</span></div>
-  </div>
-</div>
+<h2>Education</h2>
+<div class="row"><span><strong>M.D.</strong>, St. George&rsquo;s University</span><span class="when">2009 &ndash; 2013</span></div>
+<div class="row"><span><strong>M.S., Biology</strong>, California State University, East Bay</span><span class="when">2006 &ndash; 2008</span></div>
+<div class="row"><span><strong>B.A., Anthropology</strong>, University of California, Santa Cruz</span><span class="when">2000 &ndash; 2004</span></div>
 
-<div class="insight-box">
-  <strong>Acute Care Surgeon — Banner Medical Group (Aug 2020–Present)</strong><br>
-  Acute care and emergency general surgery, including robotic-assisted, laparoscopic, and open procedures.
-</div>
+<h2>Medical Licensure</h2>
+<div class="row"><span><strong>Arizona</strong> &middot; Medical License #57305</span></div>
+<div class="row"><span><strong>California</strong> &middot; Physician and Surgeon C &middot; License #199343</span></div>
+<div class="row"><span><strong>DEA Registration</strong> &middot; Active &middot; number available on request</span></div>
 
-<!-- ── Medical Licensure ──────────────────────────────────────── -->
-<div class="section-head">
-  <h2>Medical Licensure</h2>
-</div>
-<div style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:36px;">
-  <div class="stat-card accent" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">Arizona</div>
-    <div class="label">Medical License #57305</div>
-  </div>
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">California</div>
-    <div class="label">Physician and Surgeon C &middot; License #199343</div>
-  </div>
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">DEA Registration</div>
-    <div class="label">Active &middot; number available on request</div>
-  </div>
-</div>
+<h2>Certifications</h2>
+<div class="row"><span><strong>American Board of Surgery</strong> &middot; Certificate #064995</span><span class="when">September 2019</span></div>
+<div class="row"><span><strong>Advanced Trauma Life Support (ATLS)</strong> &middot; #3222138</span><span class="when">Valid July 2024 &ndash; July 2028</span></div>
+<div class="row"><span><strong>Basic Life Support (BLS) Provider</strong> &middot; American Heart Association</span><span class="when">Valid November 2025 &ndash; November 2027</span></div>
 
-<!-- ── Certifications ─────────────────────────────────────────── -->
-<div class="section-head">
-  <h2>Certifications</h2>
-</div>
-<div style="display:flex; gap:24px; flex-wrap:wrap; margin-bottom:36px;">
-  <div class="stat-card accent" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">American Board of Surgery</div>
-    <div class="label">Certificate #064995 &middot; September 2019</div>
-  </div>
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">Advanced Trauma Life Support</div>
-    <div class="label">ATLS #3222138 &middot; Valid July 2024 &ndash; July 2028</div>
-  </div>
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1.1em;">Basic Life Support (BLS) Provider</div>
-    <div class="label">American Heart Association &middot; Valid November 2025 &ndash; November 2027</div>
-  </div>
-</div>
-
-<!-- ── Operative Experience ───────────────────────────────────── -->
-<div class="section-head">
-  <h2>Operative Experience</h2>
-</div>
-<p class="ops-note">243 cases as primary surgeon, January 11, 2025 &ndash; August 15, 2026 (about 153 a year): 98 in 2025, 145 in 2026 through August 15, and 212 in the most recent twelve months. Per-year figures average each count over the 1.6 years logged.</p>
+<h2>Operative Experience</h2>
+<p class="plain">243 cases as primary surgeon, January 11, 2025 &ndash; August 15, 2026: 98 in 2025 and 145 in 2026 through August 15. Yearly average about 153 (laparoscopic 117, robotic 11, open 22).</p>
 <table class="ops">
-<thead><tr><th>Procedure</th><th>Cases</th><th>Per year</th></tr></thead>
 <tbody>
-<tr class="grp"><th>Laparoscopic</th><td>187</td><td>&asymp;117</td></tr>
-<tr><th>Cholecystectomy</th><td>103</td><td>&asymp;65</td></tr>
-<tr><th>Appendectomy</th><td>68</td><td>&asymp;43</td></tr>
-<tr><th>Diagnostic laparoscopy</th><td>16</td><td>&asymp;10</td></tr>
+<tr class="grp"><th>Laparoscopic</th><td>187</td></tr>
+<tr><th>Cholecystectomy</th><td>103</td></tr>
+<tr><th>Appendectomy</th><td>68</td></tr>
+<tr><th>Diagnostic laparoscopy</th><td>16</td></tr>
 </tbody>
 <tbody>
-<tr class="grp"><th>Robotic</th><td>18</td><td>&asymp;11</td></tr>
-<tr><th>Inguinal hernia repair</th><td>11</td><td>&asymp;7</td></tr>
-<tr><th>Ventral hernia repair, including umbilical</th><td>6</td><td>&asymp;4</td></tr>
-<tr><th>Diagnostic laparoscopy</th><td>1</td><td>&asymp;1</td></tr>
+<tr class="grp"><th>Robotic</th><td>18</td></tr>
+<tr><th>Inguinal hernia repair</th><td>11</td></tr>
+<tr><th>Ventral hernia repair, including umbilical</th><td>6</td></tr>
+<tr><th>Diagnostic laparoscopy</th><td>1</td></tr>
 </tbody>
 <tbody>
-<tr class="grp"><th>Open</th><td>35</td><td>&asymp;22</td></tr>
-<tr><th>Surgical debridement (abscess incision &amp; drainage)</th><td>15</td><td>&asymp;9</td></tr>
-<tr><th>Exploratory laparotomy</th><td>12</td><td>&asymp;8</td></tr>
-<tr><th>Colectomy, all types (including Hartmann procedure)</th><td>7</td><td>&asymp;4</td></tr>
-<tr><th>Small bowel resection</th><td>1</td><td>&asymp;1</td></tr>
+<tr class="grp"><th>Open</th><td>35</td></tr>
+<tr><th>Surgical debridement (abscess incision &amp; drainage)</th><td>15</td></tr>
+<tr><th>Exploratory laparotomy</th><td>12</td></tr>
+<tr><th>Colectomy, all types (including Hartmann procedure)</th><td>7</td></tr>
+<tr><th>Small bowel resection</th><td>1</td></tr>
 </tbody>
 </table>
-<p class="ops-note" style="margin-bottom:48px;">Source: operating-room case log. Robotic cases: da Vinci 5 (12) and da Vinci Xi (6). Colectomy and small bowel resection are counted apart from exploratory laparotomy. Eight of the 16 diagnostic laparoscopies proceeded to laparotomy. Three cases logged without an approach are not listed.</p>
+<p class="note">Robotic cases: da Vinci 5 (12) and Xi (6). Eight diagnostic laparoscopies proceeded to laparotomy. Three cases without a recorded approach are not listed.</p>
 
-<!-- ── Research Output ────────────────────────────────────────── -->
-<div class="section-head">
-  <h2>Research Output</h2>
-  <p>Peer-reviewed publications, case reports, and conference abstracts &middot; 2012–2019</p>
-</div>
+<h2>Professional Memberships</h2>
+<div class="row"><span><strong>Fellow, American College of Surgeons</strong> (FACS)</span></div>
+<div class="row"><span><strong>Society of American Gastrointestinal and Endoscopic Surgeons</strong> (SAGES)</span></div>
 
-<div class="chart-container feature">
-  <div class="chart-wrap" style="height:200px">
-    <canvas id="pubs-chart"></canvas>
-  </div>
-  <div class="chart-legend">
-    <span><span class="dot" style="background:#2980b9;"></span>Peer-Reviewed (4)</span>
-    <span><span class="dot" style="background:#27ae60;"></span>Case Report (4)</span>
-    <span><span class="tri" style="border-bottom-color:#e67e22;"></span>Abstract / Poster (6)</span>
-  </div>
-</div>
+<h2>Professional Activities &amp; Service</h2>
+<div class="row"><span><a href="http://forost.org/"><strong>Forensic Osteology Research Station (FOREST)</strong></a>, Member</span><span class="when">2007 &ndash; Present</span></div>
+<div class="row"><span><a href="https://www.ishiglobal.org/"><strong>International Surgical Health Initiative (ISHI)</strong></a>, Volunteer</span><span class="when">2016 &ndash; 2018</span></div>
 
-<div class="sub-head">Peer-Reviewed</div>
-<ul class="pub-list">
-  <li>
-    <a href="https://www.ajconline.org/article/S0002-9149(19)30405-9/fulltext">Effect of Transcatheter Aortic Valve Implantation on Renal Function in Patients with Previous Renal Dysfunction</a>
-    <span class="pub-meta">Okoh A, Kamrani K, Unnikrishnan D, et al. &mdash; <em>American Journal of Cardiology</em>, 2019</span>
-  </li>
-  <li>
-    <a href="https://jamanetwork.com/journals/jamasurgery/article-abstract/2709734">Prevalence of False-Negative Results of Intraoperative Consultation on Surgical Margins During Resection of Gastric and Gastroesophageal Adenocarcinoma</a>
-    <span class="pub-meta">McAuliffe JC, Tang LH, Kamrani K, et al. &mdash; <em>JAMA Surgery</em>, 2018</span>
-  </li>
-  <li>
-    <a href="https://linkinghub.elsevier.com/retrieve/pii/S0022480417302044">Let's Cut the Core; When is Core Biopsy Enough for Sub Centimeter Breast Cancer?</a>
-    <span class="pub-meta">Shea B, Boyan WP, Kamrani K, et al. &mdash; <em>Journal of Surgical Research</em>, 2017</span>
-  </li>
-  <li>
-    <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0049387">The C. elegans Rab Family: Identification, Classification and Toolkit Construction</a>
-    <span class="pub-meta">Gallegos ME, Balakrishnan S, Chandramouli P, et al. &mdash; <em>PLoS ONE</em>, 2012</span>
-  </li>
+<h2>Publications</h2>
+<h3>Peer-Reviewed</h3>
+<ul class="pubs">
+<li><a href="https://www.ajconline.org/article/S0002-9149(19)30405-9/fulltext">Effect of Transcatheter Aortic Valve Implantation on Renal Function in Patients with Previous Renal Dysfunction</a> <span class="src">Okoh A, Kamrani K, Unnikrishnan D, et al. &mdash; <em>American Journal of Cardiology</em>, 2019</span></li>
+<li><a href="https://jamanetwork.com/journals/jamasurgery/article-abstract/2709734">Prevalence of False-Negative Results of Intraoperative Consultation on Surgical Margins During Resection of Gastric and Gastroesophageal Adenocarcinoma</a> <span class="src">McAuliffe JC, Tang LH, Kamrani K, et al. &mdash; <em>JAMA Surgery</em>, 2018</span></li>
+<li><a href="https://linkinghub.elsevier.com/retrieve/pii/S0022480417302044">Let's Cut the Core; When is Core Biopsy Enough for Sub Centimeter Breast Cancer?</a> <span class="src">Shea B, Boyan WP, Kamrani K, et al. &mdash; <em>Journal of Surgical Research</em>, 2017</span></li>
+<li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0049387">The C. elegans Rab Family: Identification, Classification and Toolkit Construction</a> <span class="src">Gallegos ME, Balakrishnan S, Chandramouli P, et al. &mdash; <em>PLoS ONE</em>, 2012</span></li>
+</ul>
+<h3>Case Reports</h3>
+<ul class="pubs">
+<li><a href="https://www.sciencedirect.com/science/article/pii/S1930043319300433">Undifferentiated embryonal sarcoma of the liver mimicking venolymphatic malformation</a> &mdash; <em>Radiology Case Reports</em> <span class="src">2019</span></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2213576618303440">Adenomyoma causing gastric outlet obstruction</a> &mdash; <em>Journal of Pediatric Surgery Case Reports</em> <span class="src">2019</span></li>
+<li><a href="https://www.oatext.com/acute-intestinal-necrosis-secondary-to-idiopathic-intimal-hyperplasia-of-visceral-small-arteries-a-case-report.php">Acute intestinal necrosis secondary to idiopathic intimal hyperplasia of visceral small arteries</a> &mdash; <em>Surgical Case Reports</em> <span class="src">2018</span></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S2214442018302389">Internal hernia secondary to robotic-assisted laparoscopic prostatectomy and extended pelvic lymphadenectomy</a> &mdash; <em>Urology Case Reports</em> <span class="src">2018</span></li>
+</ul>
+<h3>Abstracts &amp; Presentations</h3>
+<ul class="pubs">
+<li><a href="https://atcmeetingabstracts.com/abstract/impact-of-size-mismatch-on-long-term-graft-survival-after-orthotopic-liver-transplantation/">Impact of Size Mismatch on Long-Term Graft Survival After Orthotopic Liver Transplantation</a> &mdash; American Transplant Congress <span class="src">2019</span></li>
+<li><a href="https://atcmeetingabstracts.com/abstract/the-impact-of-acute-rejection-in-heart-transplantation-on-post-transplant-malignancy/">The Impact of Acute Rejection in Heart Transplantation on Post-Transplant Malignancy</a> &mdash; American Transplant Congress <span class="src">2019</span></li>
+<li><a href="https://www.sages.org/meetings/annual-meeting/abstracts-archive/operative-outcomes-of-ventral-hernia-repairs-in-heart-transplant-patients-a-single-center-experience/">Operative Outcomes of Ventral Hernia Repairs in Heart Transplant Patients</a> &mdash; Surgical Endoscopy <span class="src">2019</span></li>
+<li><a href="http://ectss.org/meeting/abstracts/2018/5.cgi">Association Between CDC "High-risk" Donor Characteristics and Outcomes After Heart Transplantation</a> &mdash; Eastern Cardiothoracic Surgical Society <span class="src">2018</span></li>
+<li><a href="https://www.sciencedirect.com/science/article/pii/S0735109718376320">Association of Immediate Improvement in Renal Function after TAVR and Postoperative Outcomes</a> &mdash; <em>Journal of the American College of Cardiology</em> <span class="src">2018</span></li>
+<li><a href="https://linkinghub.elsevier.com/retrieve/pii/S1072751516312492">Mortality and Timing of Emergency Laparotomy in Penetrating Trauma Patients</a> &mdash; <em>Journal of the American College of Surgeons</em> <span class="src">2016</span></li>
 </ul>
 
-<div class="sub-head">Case Reports</div>
-<ul class="compact-list">
-  <li><a href="https://www.sciencedirect.com/science/article/pii/S1930043319300433">Undifferentiated embryonal sarcoma of the liver mimicking venolymphatic malformation</a> &mdash; <em>Radiology Case Reports</em> <span class="year">2019</span></li>
-  <li><a href="https://www.sciencedirect.com/science/article/pii/S2213576618303440">Adenomyoma causing gastric outlet obstruction</a> &mdash; <em>Journal of Pediatric Surgery Case Reports</em> <span class="year">2019</span></li>
-  <li><a href="https://www.oatext.com/acute-intestinal-necrosis-secondary-to-idiopathic-intimal-hyperplasia-of-visceral-small-arteries-a-case-report.php">Acute intestinal necrosis secondary to idiopathic intimal hyperplasia of visceral small arteries</a> &mdash; <em>Surgical Case Reports</em> <span class="year">2018</span></li>
-  <li><a href="https://www.sciencedirect.com/science/article/pii/S2214442018302389">Internal hernia secondary to robotic-assisted laparoscopic prostatectomy and extended pelvic lymphadenectomy</a> &mdash; <em>Urology Case Reports</em> <span class="year">2018</span></li>
-</ul>
+<h2>Personal Interests</h2>
+<p class="plain">Hiking, backpacking, cycling, swimming, skiing, kayaking, illustration, photography, watercolor, sculpting.</p>
 
-<div class="sub-head">Abstracts &amp; Presentations</div>
-<ul class="compact-list">
-  <li><a href="https://atcmeetingabstracts.com/abstract/impact-of-size-mismatch-on-long-term-graft-survival-after-orthotopic-liver-transplantation/">Impact of Size Mismatch on Long-Term Graft Survival After Orthotopic Liver Transplantation</a> &mdash; American Transplant Congress <span class="year">2019</span></li>
-  <li><a href="https://atcmeetingabstracts.com/abstract/the-impact-of-acute-rejection-in-heart-transplantation-on-post-transplant-malignancy/">The Impact of Acute Rejection in Heart Transplantation on Post-Transplant Malignancy</a> &mdash; American Transplant Congress <span class="year">2019</span></li>
-  <li><a href="https://www.sages.org/meetings/annual-meeting/abstracts-archive/operative-outcomes-of-ventral-hernia-repairs-in-heart-transplant-patients-a-single-center-experience/">Operative Outcomes of Ventral Hernia Repairs in Heart Transplant Patients</a> &mdash; Surgical Endoscopy <span class="year">2019</span></li>
-  <li><a href="http://ectss.org/meeting/abstracts/2018/5.cgi">Association Between CDC "High-risk" Donor Characteristics and Outcomes After Heart Transplantation</a> &mdash; Eastern Cardiothoracic Surgical Society <span class="year">2018</span></li>
-  <li><a href="https://www.sciencedirect.com/science/article/pii/S0735109718376320">Association of Immediate Improvement in Renal Function after TAVR and Postoperative Outcomes</a> &mdash; <em>Journal of the American College of Cardiology</em> <span class="year">2018</span></li>
-  <li><a href="https://linkinghub.elsevier.com/retrieve/pii/S1072751516312492">Mortality and Timing of Emergency Laparotomy in Penetrating Trauma Patients</a> &mdash; <em>Journal of the American College of Surgeons</em> <span class="year">2016</span></li>
-</ul>
-
-<!-- ── Professional Memberships ───────────────────────────────── -->
-<div class="section-head">
-  <h2>Professional Memberships</h2>
-</div>
-<div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:36px;">
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1em; font-weight:600;">Fellow, American College of Surgeons</div>
-    <div class="label">FACS</div>
-  </div>
-  <div class="stat-card" style="flex:1 1 200px; padding:18px; text-align:left;">
-    <div class="value" style="font-size:1em; font-weight:600;">Society of American Gastrointestinal and Endoscopic Surgeons</div>
-    <div class="label">SAGES</div>
-  </div>
-</div>
-
-<!-- ── Professional Activities ───────────────────────────────── -->
-<div class="section-head">
-  <h2>Professional Activities &amp; Service</h2>
-</div>
-<div style="margin-bottom:36px;">
-  <div class="entry">
-    <strong><a href="http://forost.org/">Forensic Osteology Research Station (FOREST)</a></strong>
-    <span class="meta">Member &middot; 2007–Present</span>
-  </div>
-  <div class="entry">
-    <strong><a href="https://www.ishiglobal.org/">International Surgical Health Initiative (ISHI)</a></strong>
-    <span class="meta">Volunteer &middot; 2016–2018</span>
-  </div>
-</div>
-
-<!-- ── Personal Interests ─────────────────────────────────────── -->
-<div class="section-head">
-  <h2>Personal Interests</h2>
-</div>
-<p style="font-size:.9em; color:var(--muted); margin-bottom:48px;">
-  Hiking, backpacking, cycling, swimming, skiing, kayaking, illustration, photography, watercolor, sculpting.
-</p>
-
-<!-- ── References ─────────────────────────────────────────────── -->
-<div class="section-head">
-  <h2>References</h2>
-</div>
-<p style="font-size:.9em; color:var(--muted); margin-bottom:48px;">
-  Available upon request.
-</p>
+<h2>References</h2>
+<p class="plain">Available upon request.</p>
 
 <!-- ── Footer ─────────────────────────────────────────────────── -->
 {% include footer.html %}
 
 </div><!-- /container -->
 
-<script>
-{% raw %}
-'use strict';
-(function () {
-
-  const today = new Date();
-  const NOW = today.getFullYear() + today.getMonth() / 12;
-  const PRACTICE_START = 2020 + 7 / 12; // Aug 2020, Banner Medical Group
-
-  const yearsEl = document.getElementById('years-practice');
-  if (yearsEl) yearsEl.textContent = Math.floor(NOW - PRACTICE_START) + '+';
-
-  /* ─── Theme-aware chart colors ──────────────────────────────── */
-  const chartRegistry = [];
-  Chart.register({
-    id: 'themeTracker',
-    afterInit(chart) { chartRegistry.push(chart); }
-  });
-  function applyChartTheme() {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const tick = dark ? '#aaa' : '#666';
-    const grid = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
-    Chart.defaults.color = tick;
-    chartRegistry.forEach(chart => {
-      ['x', 'y'].forEach(k => {
-        const sc = chart.options.scales && chart.options.scales[k];
-        if (!sc) return;
-        if (sc.ticks) sc.ticks.color = tick;
-        if (sc.grid && sc.grid.color !== undefined) sc.grid.color = grid;
-      });
-      chart.update('none');
-    });
-  }
-
-  /* ─── Shared chart defaults ─────────────────────────────────── */
-  Chart.defaults.font.family = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
-  Chart.defaults.font.size   = 11;
-
-  /* ─── Career Timeline (Gantt) ───────────────────────────────── */
-  const careerCtx = document.getElementById('career-chart');
-  if (careerCtx) {
-    new Chart(careerCtx, {
-      type: 'bar',
-      data: {
-        labels: ['Practice', 'Training', 'Education'],
-        datasets: [
-          // Practice (amber-red)
-          { label: 'Acute Care Surgeon — Banner Medical Group',
-            data: [[2020, NOW], null, null],
-            backgroundColor: '#c0392b', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-          // Training (green shades)
-          { label: 'Transplant Fellow — Mayo Clinic',
-            data: [null, [2019, 2020], null],
-            backgroundColor: '#1a7a50', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-          { label: 'Surgery Resident — Monmouth Medical Center',
-            data: [null, [2013, 2019], null],
-            backgroundColor: '#27ae60', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-          // Education (blue shades)
-          { label: 'M.D. — St. George\'s University',
-            data: [null, null, [2009, 2013]],
-            backgroundColor: '#1a5f9e', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-          { label: 'M.S. Biology — Cal State East Bay',
-            data: [null, null, [2006, 2008]],
-            backgroundColor: '#2980b9', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-          { label: 'B.A. Anthropology — UC Santa Cruz',
-            data: [null, null, [2000, 2004]],
-            backgroundColor: '#5dade2', borderSkipped: false,
-            borderRadius: 3, barThickness: 32 },
-        ]
-      },
-      options: {
-        indexAxis: 'y',
-        grouped: false,
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 1999, max: NOW + 0.8,
-            ticks: {
-              stepSize: 2,
-              callback: v => Number.isInteger(v) ? v : '',
-              maxRotation: 0,
-            },
-            grid: { color: 'rgba(0,0,0,0.06)' },
-            border: { display: false },
-          },
-          y: {
-            grid: { display: false },
-            ticks: { font: { size: 11, weight: '600' } },
-            border: { display: false },
-          }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              title: () => '',
-              label: item => {
-                if (!Array.isArray(item.raw)) return '';
-                const [s, e] = item.raw;
-                const end = e >= NOW - 0.05 ? 'Present' : Math.round(e).toString();
-                return '  ' + item.dataset.label + '  (' + Math.round(s) + '–' + end + ')';
-              }
-            }
-          }
-        }
-      }
-    });
-  }
-
-  /* ─── Research Output (Scatter) ─────────────────────────────── */
-  const pubCtx = document.getElementById('pubs-chart');
-  if (pubCtx) {
-    const peer = [
-      { x: 2019, y: 2,    t: 'TAVI & Renal Function — American Journal of Cardiology' },
-      { x: 2018, y: 2,    t: 'False-Negative Intraoperative Margins — JAMA Surgery' },
-      { x: 2017, y: 2,    t: 'Core Biopsy for Sub-cm Breast Cancer — Journal of Surgical Research' },
-      { x: 2012, y: 2,    t: 'C. elegans Rab Family — PLoS ONE' },
-    ];
-    const cases = [
-      { x: 2019, y: 1.12, t: 'Embryonal sarcoma of liver — Radiology Case Reports' },
-      { x: 2019, y: 0.88, t: 'Adenomyoma gastric outlet obstruction — JPSCR' },
-      { x: 2018, y: 1.12, t: 'Intestinal necrosis, intimal hyperplasia — Surgical Case Reports' },
-      { x: 2018, y: 0.88, t: 'Internal hernia post prostatectomy — Urology Case Reports' },
-    ];
-    const abstracts = [
-      { x: 2019, y: 0.18,  t: 'Liver transplant size mismatch — American Transplant Congress' },
-      { x: 2019, y: 0,     t: 'Acute rejection & post-transplant malignancy — ATC' },
-      { x: 2019, y: -0.18, t: 'Ventral hernia in transplant patients — Surgical Endoscopy' },
-      { x: 2018, y: 0.12,  t: 'TAVR and renal outcomes — JACC' },
-      { x: 2018, y: -0.12, t: 'CDC high-risk donor characteristics — ECTSS' },
-      { x: 2016, y: 0,     t: 'Emergency laparotomy in penetrating trauma — JACS' },
-    ];
-
-    new Chart(pubCtx, {
-      type: 'scatter',
-      data: {
-        datasets: [
-          { label: 'Peer-Reviewed', data: peer,
-            backgroundColor: '#2980b9', pointRadius: 9, pointHoverRadius: 12,
-            pointStyle: 'circle' },
-          { label: 'Case Report', data: cases,
-            backgroundColor: '#27ae60', pointRadius: 9, pointHoverRadius: 12,
-            pointStyle: 'circle' },
-          { label: 'Abstract / Poster', data: abstracts,
-            backgroundColor: '#e67e22', pointRadius: 8, pointHoverRadius: 11,
-            pointStyle: 'triangle' },
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          x: {
-            min: 2011, max: 2020.5,
-            ticks: {
-              stepSize: 1,
-              callback: v => Number.isInteger(v) ? v : '',
-            },
-            grid: { color: 'rgba(0,0,0,0.06)' },
-            border: { display: false },
-          },
-          y: {
-            min: -0.6, max: 2.6,
-            ticks: {
-              stepSize: 1,
-              callback: v => ({ 0: 'Abstracts', 1: 'Case Reports', 2: 'Peer-Reviewed' }[v] ?? ''),
-              font: { weight: '600' },
-            },
-            grid: { color: 'rgba(0,0,0,0.06)' },
-            border: { display: false },
-          }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              title: () => '',
-              label: item => '  ' + (item.raw.t || item.dataset.label)
-            }
-          }
-        }
-      }
-    });
-  }
-
-  applyChartTheme();
-  // The toggle button's own click handling lives in the independent script
-  // right after it in <body>, so it keeps working even if this Chart.js-
-  // dependent script never runs. This just recolors the charts on flip.
-  document.addEventListener('themechange', applyChartTheme);
-
-})();
-{% endraw %}
-</script>
 </body>
 </html>

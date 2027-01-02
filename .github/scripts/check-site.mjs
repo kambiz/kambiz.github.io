@@ -15,7 +15,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8123';
 const PAGES = [
   { path: '/', charts: 0 },
   { path: '/blog/', charts: 0 },
-  { path: '/cv/', charts: 2 },
+  { path: '/cv/', charts: 0 },
   { path: '/exercise/', charts: 10 },
   { path: '/music/', charts: 10 },
 ];
