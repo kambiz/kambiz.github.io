@@ -58,10 +58,14 @@ jobs:
         continue-on-error: true
         run: python3 tools/fetch_lastfm_tags.py
 
+      # /music draws this summary, not the CSV.
+      - name: Rebuild the summary
+        run: node tools/build_music_summary.mjs
+
       - name: Commit and push
         id: push
         run: |
-          if git diff --quiet -- kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json; then
+          if git diff --quiet -- kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json lastfm_summary.json; then
             echo "No new listens; nothing to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -69,10 +73,10 @@ jobs:
           added=$(git diff --numstat -- kambizkamrani_lastfm.csv | cut -f1)
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json
+          git add kambizkamrani_lastfm.csv lastfm_artist_tags.json librefm_mirrored_until.json lastfm_summary.json
           git commit -q -m "Refresh listening data (+${added:-0} listens)"
           # Someone may have pushed since checkout; this job only touches the
-          # two data files, so rebasing onto their work is safe.
+          # data files, so rebasing onto their work is safe.
           for i in 1 2 3; do
             git pull -q --rebase origin master && git push -q origin HEAD:master && break
             sleep $((i * 10))

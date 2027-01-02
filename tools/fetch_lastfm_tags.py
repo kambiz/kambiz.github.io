@@ -8,7 +8,7 @@ export, counts plays per artist, and asks the Last.fm API for each artist's top
 tags, writing them to a JSON file the /music page reads at runtime.
 
 It does NOT decide genres. It stores the raw tags and their weights; the
-mapping from tags to a canonical genre lives in music.html, so the taxonomy can
+mapping from tags to a canonical genre lives in tools/build_music_summary.mjs, so the taxonomy can
 be changed without re-fetching anything.
 
 Usage:
