@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kambiz.github.io/sitemap.xml
