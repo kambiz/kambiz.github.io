@@ -139,12 +139,17 @@ still copied into every page, so keep those copies in sync.
   their download from a small script in `<head>`. Bump the version **only** when the processed
   data's shape changes, not for styling or chart changes, since a bump makes
   every visitor re-parse the CSV.
-- The Last.fm data refreshes itself. `.github/workflows/refresh-lastfm.yml`
-  runs daily at 09:17 UTC. It runs `tools/refresh_lastfm.py`, which adds new
-  scrobbles to the CSV (including late arrivals within its last two days), then `tools/fetch_lastfm_tags.py` for new
-  artists, and commits the result to `master` as `github-actions[bot]`. Pull
-  before editing either data file.
-  - It needs the `LASTFM_API_KEY` secret, and skips with a warning without it.
+- The listening data refreshes itself. `.github/workflows/refresh-lastfm.yml`
+  ("Refresh listening data") runs daily at 09:17 UTC. It runs
+  `tools/refresh_listenbrainz.py`, which adds new listens to the CSV (including
+  late arrivals within its last two days), mirrors them to Libre.fm, fetches
+  tags for new artists, rebuilds the summary and commits to `master` as
+  `github-actions[bot]`. Pull before editing any of those files.
+  - It reads with the `LISTENBRAINZ_TOKEN` secret. The Libre.fm and tag steps
+    are best-effort; Last.fm API reads now need Pro, so tags may not update.
+    `tools/refresh_lastfm.py` is the retired Last.fm version.
+  - Outside services get the site address as the contact in `User-Agent`,
+    never an email address.
   - The export's timestamps have no zone. `LASTFM_TZ` (a repository variable,
     default `UTC`) says which zone they're in. Every run checks that setting
     against the CSV's last two days, and refuses to write anything if it

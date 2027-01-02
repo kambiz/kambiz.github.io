@@ -36,50 +36,50 @@ is marked `noindex`. The first post brings all of that back.
 
 ## Data pages
 
-Two pages render a CSV that lives at the repo root. Both fetch it at runtime and
-parse it in the browser, so refreshing the data is just replacing the file — no
-build step, no code changes. Each page caches its processed result in
-`localStorage`, keyed on the file's `Last-Modified` and row count, so a new
-export invalidates the cache on its own.
+Two pages draw data kept at the repo root. `/exercise` fetches its CSV and
+processes it in the browser, so refreshing it is just replacing the file. It
+caches the result in `localStorage`, keyed on the file's `Last-Modified`.
+`/music` draws a summary built ahead of time from its CSV (see below).
 
 | Page | Data file | Source |
 |---|---|---|
 | [`/exercise`](https://kambiz.github.io/exercise/) | `kambizkamrani_workouts.csv` | Peloton profile export |
-| [`/music`](https://kambiz.github.io/music/) | `kambizkamrani_lastfm.csv` | Last.fm scrobble export |
+| [`/music`](https://kambiz.github.io/music/) | `kambizkamrani_lastfm.csv` → `lastfm_summary.json` | Last.fm export, extended from ListenBrainz |
 
 ### Refreshing the music data
 
-This happens automatically. The **Refresh Last.fm data** workflow
-(`.github/workflows/refresh-lastfm.yml`) runs once a day and does three things:
+This happens automatically. The **Refresh listening data** workflow
+(`.github/workflows/refresh-lastfm.yml`) runs daily at 09:17 UTC:
 
-1. Runs `tools/refresh_lastfm.py`, which asks the Last.fm API for everything
-   scrobbled since the CSV's newest row and adds it at the top. Plays that
-   reached Last.fm late (from an offline phone, say) are slotted in where
-   they belong if they fall within the last two days the CSV covers.
-   Existing rows are never rewritten or dropped.
-2. Runs `tools/fetch_lastfm_tags.py`, which fetches genre tags for any newly
-   qualifying artists.
-3. Commits both files to `master`, which redeploys the site.
+1. `tools/refresh_listenbrainz.py` adds everything listened to since the CSV's
+   newest row. Plays that arrived late (from an offline phone, say) are slotted
+   in if they fall within the last two days the CSV covers. Existing rows are
+   never rewritten or dropped.
+2. `tools/submit_librefm.py` mirrors new listens to Libre.fm.
+3. `tools/fetch_lastfm_tags.py` fetches genre tags for new artists.
+4. `tools/build_music_summary.mjs` rebuilds `lastfm_summary.json`.
+5. The changes are committed to `master`, which redeploys the site.
 
-To run it on demand, use *Actions → Refresh Last.fm data → Run workflow*.
+Steps 2 and 3 are best-effort: a failure there doesn't block the commit. To run
+it on demand, use *Actions → Refresh listening data → Run workflow*.
 
-Setup, once:
+Settings, under *Settings → Secrets and variables → Actions*:
 
-- Add a **secret** named `LASTFM_API_KEY` under *Settings → Secrets and
-  variables → Actions*. Without it the workflow skips, with a warning.
-- Optionally add a **variable** named `LASTFM_TZ`, an IANA zone such as
-  `America/Los_Angeles`. It's needed if the export's timestamps are in a
-  local zone rather than UTC, which is the default.
-  - The export carries no zone of its own, so every run first re-fetches the
-    last two days the CSV already holds. It checks that `LASTFM_TZ`
-    reproduces them exactly.
-  - If they don't match, it writes nothing and fails, naming the offset it
-    found.
+- **Secret** `LISTENBRAINZ_TOKEN`: authenticates the reads. ListenBrainz's bot
+  protection otherwise challenges requests from datacenters.
+- **Secrets** `LIBREFM_API_KEY`, `LIBREFM_SECRET`, `LIBREFM_SESSION`: for the
+  Libre.fm mirror.
+- **Secret** `LASTFM_API_KEY`: for artist tags. Last.fm now requires a Pro
+  subscription for API reads, so this step may fail.
+- **Variable** `LASTFM_TZ` (optional): the IANA zone the CSV's times are in,
+  default `UTC`. The export carries no zone, so every run re-fetches the last
+  two days the CSV holds and writes nothing if they don't match.
 
-Locally: `LASTFM_API_KEY=... python3 tools/refresh_lastfm.py`.
+Locally: `LISTENBRAINZ_TOKEN=... python3 tools/refresh_listenbrainz.py`, then
+`node tools/build_music_summary.mjs`.
 
-A full re-export still works too. Replace the file and commit. The expected
-shape is four columns, no header, newest first:
+A full re-export still works too. Replace the file, rebuild the summary and
+commit both. The expected shape is four columns, no header, newest first:
 
 ```
 artist,album,track,"20 Sep 2026, 23:49"
