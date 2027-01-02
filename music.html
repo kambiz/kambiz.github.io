@@ -88,10 +88,6 @@ a { color:inherit; text-underline-offset:2px; }
 .header-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
 .header .subtitle { font-size:.95em; color:var(--muted); }
 .last-updated { font-size:.78em; color:var(--faint); font-style:italic; }
-.nav-link { font-size:.78em; color:var(--faint); }
-.nav-link a { color:var(--faint); text-decoration:none; }
-.nav-link a:hover { color:var(--fg); text-decoration:underline; }
-.nav-link .current { color:var(--muted); font-weight:600; }
 
 /* ── Stat cards ── */
 .stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:48px; }
@@ -258,6 +254,12 @@ canvas { max-height:400px; max-width:100%; }
 .chart-container h2 { font-size:1.05em; }
 .takeaway { border-top:0; }
 .cal-head { flex-wrap:wrap; gap:0 12px; }
+/* ── Navigation ── */
+.nav-link { font-size:.85em; color:var(--muted); }
+.nav-link a { color:var(--muted); text-decoration:none; }
+.nav-link a:hover { color:var(--fg); text-decoration:underline; opacity:1; }
+.nav-link .current { color:var(--fg); font-weight:600; }
+.site-name { display:block; font-size:.85em; font-weight:600; color:var(--muted); text-decoration:none; margin-bottom:4px; }
 </style>
 </head>
 <body>
@@ -1121,6 +1123,7 @@ function renderDashboard(D, lastModified) {
 
     app.innerHTML = `
     <div class="header">
+        <a class="site-name" href="/">Kambiz Kamrani</a>
         <h1>Listening History</h1>
         <div class="header-meta">
             <span class="subtitle"><a href="https://www.last.fm/user/kambizkamrani">Last.fm</a>,
@@ -1157,7 +1160,7 @@ function renderDashboard(D, lastModified) {
 
         <div class="chart-container tall">
             <h2>New artists</h2>
-            <div class="description">Artists first heard each year, and their share of that year's plays.</div>
+            <div class="description">Artists first heard each year, and their share of that year's plays, from the second year of data.</div>
             <canvas id="discoveryChart"></canvas>
         </div>
 
@@ -1341,6 +1344,13 @@ function drawCalendar(D) {
 //  3b. GENRE
 // ─────────────────────────────────────────────────────────────
 function drawGenre(D) {
+    // Six biggest genres by all-time plays; everything else is one "Other" band.
+    const top = D.genreRank.filter(g => g.genre !== UNCLASSIFIED).slice(0, 6).map(g => g.genre);
+    const rest = D.genreSeries.filter(g => !top.includes(g.genre));
+    const bands = D.genreSeries.filter(g => top.includes(g.genre)).concat({
+        genre:'Other',
+        series:D.years.map((_, i) => +rest.reduce((sum, g) => sum + g.series[i], 0).toFixed(2))
+    });
         // Stacked to 100% of each year. Percentage rather than counts, because the
     // volume story is told elsewhere and mixing the two here would let a big
     // year swamp the shape that this chart exists to show.
@@ -1348,10 +1358,10 @@ function drawGenre(D) {
         type:'line',
         data:{
             labels:D.years,
-            datasets:D.genreSeries.map(g => ({
+            datasets:bands.map(g => ({
                 label:g.genre, data:g.series,
-                backgroundColor:GENRE_COLOR[g.genre],
-                borderColor:GENRE_COLOR[g.genre],
+                backgroundColor:GENRE_COLOR[g.genre] || '#cccccc',
+                borderColor:GENRE_COLOR[g.genre] || '#cccccc',
                 borderWidth:0, fill:true, tension:0,
                 pointRadius:0, pointHoverRadius:4
             }))
@@ -1365,8 +1375,8 @@ function drawGenre(D) {
                                   pointStyle:'rect', padding:9, font:{ size:10.5 } } },
                 tooltip:{
                     itemSort:(a,b) => b.raw - a.raw,
-                    // A 16-genre stack produces a tooltip the height of the chart;
-                    // the tail is all sub-1% noise, so it is trimmed.
+                    // Very thin bands only clutter the tooltip;
+                    // anything under half a percent is left out.
                     filter:item => item.raw >= 0.5,
                     callbacks:{ label: c => `${c.dataset.label}: ${c.raw.toFixed(1)}%` }
                 }
@@ -1385,7 +1395,8 @@ function drawGenre(D) {
 //  4. DISCOVERY AND COMFORT
 // ─────────────────────────────────────────────────────────────
 function drawDiscovery(D) {
-    const d = D.discovery;
+    // The first year is left out: everything is "new" where the data starts.
+    const d = D.discovery.slice(1);
     new Chart(document.getElementById('discoveryChart'), {
         data:{
             labels:d.map(x => x.year),

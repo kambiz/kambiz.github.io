@@ -81,9 +81,6 @@ a:hover { opacity:.6; }
 .header { border-bottom:1px solid var(--border); padding-bottom:28px; margin-bottom:44px; }
 .header h1 { font-size:2.4em; font-weight:700; letter-spacing:-.5px; margin-bottom:6px; }
 .header-meta { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
-.nav-link { font-size:.78em; color:var(--faint); }
-.nav-link a { color:var(--faint); }
-.nav-link .current { color:var(--muted); font-weight:600; }
 
 /* ── Intro copy + portrait ── */
 .intro-row { display:flex; gap:48px; align-items:flex-start; margin-bottom:16px; }
@@ -124,6 +121,11 @@ a:hover { opacity:.6; }
   .intro-row { flex-direction:column; gap:24px; }
   .portrait { order:-1; flex:0 0 auto; width:160px; }
 }
+/* ── Navigation ── */
+.nav-link { font-size:.85em; color:var(--muted); }
+.nav-link a { color:var(--muted); text-decoration:none; }
+.nav-link a:hover { color:var(--fg); text-decoration:underline; opacity:1; }
+.nav-link .current { color:var(--fg); font-weight:600; }
 </style>
 </head>
 <body>
@@ -139,10 +141,8 @@ a:hover { opacity:.6; }
 
 <div class="intro-row">
 <div class="intro">
-  <p>My name is Kambiz Kamrani and I'm an acute care surgeon with Banner Medical Group in Greater Phoenix. I have broad interests within the field, from critical care to global surgery.</p>
-  <p>Aside from medicine, my broader academic interests are in biology, anthropology, population genetics, and data science. I know Python, R, and SQL, and I'm a fan of open-source software.</p>
-  <p>My <a href="/cv/">CV</a>, <a href="https://orcid.org/0000-0001-7826-7328">ORCID</a>, <a href="https://scholar.google.com/citations?user=GMg5xAkAAAAJ&hl=en">Google Scholar</a> and <a href="https://www.ncbi.nlm.nih.gov/myncbi/18uL-w50tvl5c/bibliography/public/">PubMed</a> have more detailed information on my research and professional experience.</p>
-  <p>{% if site.posts.size > 0 %}From time to time, I post things <a href="/blog/">here</a> as well as things I am tinkering on <a href="https://github.com/kambiz">GitHub</a>.{% else %}Things I am tinkering on are on <a href="https://github.com/kambiz">GitHub</a>.{% endif %} You can see what I am listening to on <a href="https://www.last.fm/user/kambizkamrani">Last.fm</a> — or fifteen years of it <a href="/music/">charted here</a> — and my workouts on <a href="https://www.strava.com/athletes/kambizkamrani">Strava</a>.</p>
+  <p>I'm an acute care surgeon with Banner Medical Group in Greater Phoenix, with broad interests from critical care to global surgery. Outside medicine I follow biology, anthropology, population genetics and data science; I work in Python, R and SQL and like open-source software.</p>
+  <p>My research and experience are on my <a href="/cv/">CV</a>, <a href="https://orcid.org/0000-0001-7826-7328">ORCID</a>, <a href="https://scholar.google.com/citations?user=GMg5xAkAAAAJ&hl=en">Google Scholar</a> and <a href="https://www.ncbi.nlm.nih.gov/myncbi/18uL-w50tvl5c/bibliography/public/">PubMed</a>. I'm also on <a href="https://github.com/kambiz">GitHub</a>, <a href="https://www.last.fm/user/kambizkamrani">Last.fm</a> (<a href="/music/">charted here</a>) and <a href="https://www.strava.com/athletes/kambizkamrani">Strava</a>.{% if site.posts.size > 0 %} I also write <a href="/blog/">here</a>.{% endif %}</p>
 </div>
 <div class="portrait"><div class="portrait-frame">
   <img class="light" src="/assets/img/portrait-light.webp" width="446" height="926" loading="lazy" alt="Stippled portrait of Kambiz Kamrani">
